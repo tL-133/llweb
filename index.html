@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>职场重压：不断被压缩的生活边界</title>
     <script src="https://cdn.tailwindcss.com">
     </script>
@@ -33,6 +33,9 @@
             background: var(--bg);
             color: var(--text);
             overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
         }
 
         /* ===== HORIZONTAL SCROLL CONTAINER ===== */
@@ -51,10 +54,12 @@
             height: 100vh;
             flex-shrink: 0;
             position: relative;
-            overflow: hidden;
+            overflow-y: auto;
+            overflow-x: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
+            -webkit-overflow-scrolling: touch;
         }
 
         /* Progress */
@@ -72,18 +77,18 @@
         /* Page indicators */
         .page-indicators {
             position: fixed;
-            right: 2rem;
+            right: 0.8rem;
             top: 50%;
             transform: translateY(-50%);
             z-index: 9999;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 8px;
         }
 
         .page-indicator {
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.2);
             border: 2px solid rgba(255, 255, 255, 0.3);
@@ -98,24 +103,19 @@
             transform: scale(1.3);
         }
 
-        .page-indicator:hover {
-            background: rgba(255, 26, 26, 0.5);
-            border-color: rgba(255, 26, 26, 0.7);
-        }
-
         /* Navigation arrows */
         .nav-arrow {
             position: fixed;
             top: 50%;
             transform: translateY(-50%);
             z-index: 9999;
-            width: 50px;
-            height: 50px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
             color: var(--text);
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -127,40 +127,33 @@
         .nav-arrow:hover {
             background: rgba(255, 26, 26, 0.2);
             border-color: rgba(255, 26, 26, 0.4);
-            transform: translateY(-50%) scale(1.1);
         }
 
         .nav-arrow.prev {
-            left: 4rem;
+            left: 0.5rem;
         }
         .nav-arrow.next {
-            right: 4rem;
+            right: 0.5rem;
         }
 
         .nav-arrow.disabled {
-            opacity: 0.3;
+            opacity: 0.2;
             cursor: not-allowed;
-        }
-
-        .nav-arrow.disabled:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.1);
-            transform: translateY(-50%);
         }
 
         /* Page counter */
         .page-counter {
             position: fixed;
-            bottom: 1rem;
+            bottom: 0.8rem;
             left: 50%;
             transform: translateX(-50%);
             z-index: 9999;
-            font-size: 0.85rem;
+            font-size: 0.7rem;
             color: var(--muted);
             font-family: 'Inter', sans-serif;
             letter-spacing: 0.1em;
             background: rgba(5, 5, 8, 0.8);
-            padding: 0.5rem 1.5rem;
+            padding: 0.3rem 1rem;
             border-radius: 20px;
             border: 1px solid rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
@@ -169,7 +162,7 @@
         .page-counter .current {
             color: var(--work);
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.85rem;
         }
 
         /* ===== PARTICLE CANVAS ===== */
@@ -212,23 +205,23 @@
             position: relative;
             z-index: 3;
             text-align: center;
-            padding: 2rem;
+            padding: 1.5rem;
             max-width: 900px;
         }
 
         .img-content h2 {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-size: clamp(1.8rem, 6vw, 4.5rem);
             font-weight: 900;
             font-family: 'Noto Serif SC', serif;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             line-height: 1.2;
             text-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
         }
 
         .img-content p {
-            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-size: clamp(0.9rem, 2vw, 1.4rem);
             color: rgba(255, 255, 255, 0.85);
-            line-height: 1.8;
+            line-height: 1.6;
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
 
@@ -238,8 +231,8 @@
             background: rgba(5, 5, 8, 0.85);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            padding: 0.8rem 1.2rem;
             z-index: 4;
             transition: all 0.3s;
         }
@@ -251,7 +244,7 @@
         }
 
         .data-float .number {
-            font-size: 2.5rem;
+            font-size: 1.8rem;
             font-weight: 900;
             color: var(--work);
             line-height: 1;
@@ -259,31 +252,32 @@
         }
 
         .data-float .label {
-            font-size: 0.85rem;
+            font-size: 0.7rem;
             color: var(--muted);
-            margin-top: 0.5rem;
-            line-height: 1.4;
+            margin-top: 0.3rem;
+            line-height: 1.3;
         }
 
         .float-tl {
-            top: 15%;
-            left: 8%;
+            top: 10%;
+            left: 5%;
         }
         .float-tr {
-            top: 15%;
-            right: 8%;
+            top: 10%;
+            right: 5%;
         }
         .float-bl {
-            bottom: 15%;
-            left: 8%;
+            bottom: 12%;
+            left: 5%;
         }
         .float-br {
-            bottom: 15%;
-            right: 8%;
+            bottom: 12%;
+            right: 5%;
         }
         .float-tc {
-            top: 12%;
+            top: 8%;
             left: 50%;
+            transform: translateX(-50%);
         }
 
         /* ===== PARTICLE HERO SECTION ===== */
@@ -301,27 +295,29 @@
             position: relative;
             z-index: 3;
             text-align: center;
-            padding: 2rem;
+            padding: 1rem;
+            width: 100%;
+            max-width: 900px;
         }
 
         .particle-hero .big-number {
-            font-size: clamp(8rem, 20vw, 18rem);
+            font-size: clamp(8rem, 25vw, 18rem);
             font-weight: 900;
             color: var(--work);
-            line-height: 0.85;
+            line-height: 0.8;
             font-family: 'Inter', sans-serif;
-            letter-spacing: 0.05em;
-            text-shadow: 0 0 80px rgba(255, 26, 26, 0.4);
+            letter-spacing: 0.02em;
+            text-shadow: 0 0 100px rgba(255, 26, 26, 0.5), 0 0 200px rgba(255, 26, 26, 0.2);
             position: relative;
             z-index: 3;
         }
 
         .particle-hero .number-unit {
-            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-size: clamp(1.4rem, 3.5vw, 3rem);
             color: var(--muted);
             font-weight: 300;
-            margin-top: 1rem;
-            letter-spacing: 0.2em;
+            margin-top: 0.3rem;
+            letter-spacing: 0.3em;
             position: relative;
             z-index: 3;
         }
@@ -331,12 +327,12 @@
             z-index: 3;
             text-align: center;
             max-width: 600px;
-            margin: 3rem auto 0;
-            padding: 0 2rem;
+            margin: 1.2rem auto 0;
+            padding: 0 1rem;
         }
 
         .particle-hero .hero-context p {
-            font-size: 1.1rem;
+            font-size: clamp(0.95rem, 1.5vw, 1.1rem);
             color: var(--muted);
             line-height: 1.8;
         }
@@ -350,7 +346,7 @@
         .timeline-section {
             min-height: 100vh;
             background: linear-gradient(180deg, #0a0a12 0%, var(--bg) 100%);
-            padding: 4rem 2rem;
+            padding: 3rem 1rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -366,21 +362,21 @@
 
         .timeline-header {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
             position: relative;
             z-index: 2;
         }
 
         .timeline-header h2 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(1.6rem, 5vw, 3.5rem);
             font-weight: 700;
             font-family: 'Noto Serif SC', serif;
-            margin-bottom: 1rem;
+            margin-bottom: 0.5rem;
         }
 
         .timeline-header p {
             color: var(--muted);
-            font-size: 1.1rem;
+            font-size: clamp(0.8rem, 1.5vw, 1.1rem);
         }
 
         .day-visual {
@@ -392,13 +388,13 @@
         }
 
         .day-bar {
-            height: 100px;
+            height: 70px;
             display: flex;
-            border-radius: 12px;
+            border-radius: 10px;
             overflow: hidden;
             position: relative;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
         .day-segment {
@@ -416,10 +412,6 @@
             position: absolute;
             inset: 0;
             background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
-        }
-
-        .day-segment:hover {
-            /* 鼠标悬停效果已移除 */
         }
 
         .segment-work {
@@ -443,14 +435,14 @@
             position: relative;
             z-index: 2;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: clamp(0.6rem, 1.2vw, 1.1rem);
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
         }
 
         .seg-time {
             position: absolute;
-            bottom: 8px;
-            font-size: 0.75rem;
+            bottom: 4px;
+            font-size: clamp(0.5rem, 0.8vw, 0.75rem);
             opacity: 0.8;
             z-index: 2;
         }
@@ -458,7 +450,7 @@
         .details-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
+            gap: 0.8rem;
             max-width: 1200px;
             margin: 0 auto;
             position: relative;
@@ -468,21 +460,16 @@
         .detail-card {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 2rem;
+            border-radius: 12px;
+            padding: 1rem 0.8rem;
             text-align: center;
             transition: all 0.3s;
         }
 
-        .detail-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
         .detail-hours {
-            font-size: 2.5rem;
+            font-size: clamp(1.4rem, 3vw, 2.5rem);
             font-weight: 900;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.3rem;
         }
 
         .detail-work .detail-hours {
@@ -499,15 +486,15 @@
         }
 
         .detail-desc {
-            font-size: 0.85rem;
+            font-size: clamp(0.6rem, 1vw, 0.85rem);
             color: var(--muted);
-            line-height: 1.5;
+            line-height: 1.4;
         }
 
         /* ===== GLOBAL COMPARISON ===== */
         .global-section {
             min-height: 100vh;
-            padding: 4rem 2rem;
+            padding: 3rem 1rem;
             background: #080810;
             display: flex;
             flex-direction: column;
@@ -524,28 +511,28 @@
 
         .global-header {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
             position: relative;
             z-index: 2;
         }
 
         .global-header h2 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(1.6rem, 5vw, 3.5rem);
             font-weight: 700;
             font-family: 'Noto Serif SC', serif;
         }
 
         .global-header p {
             color: var(--muted);
-            font-size: 1.1rem;
-            margin-top: 0.5rem;
+            font-size: clamp(0.8rem, 1.5vw, 1.1rem);
+            margin-top: 0.3rem;
         }
 
         .global-chart {
             max-width: 1000px;
             margin: 0 auto;
             width: 100%;
-            height: 500px;
+            height: 400px;
             position: relative;
             z-index: 2;
         }
@@ -585,57 +572,57 @@
             max-width: 1300px;
             margin: 0 auto;
             width: 100%;
-            padding: 4rem 2rem;
+            padding: 3rem 1rem;
             display: grid;
             grid-template-columns: 1fr 1.2fr;
-            gap: 3rem;
+            gap: 2rem;
             align-items: center;
         }
 
         .sleep-text h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
+            font-size: clamp(1.6rem, 4vw, 3rem);
             font-weight: 700;
             font-family: 'Noto Serif SC', serif;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             line-height: 1.3;
         }
 
         .sleep-stats {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         .sleep-stat {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 1.5rem;
+            border-radius: 10px;
+            padding: 1rem;
         }
 
         .sleep-stat-value {
-            font-size: 2.5rem;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
             font-weight: 900;
             color: #4a90d9;
             line-height: 1;
         }
 
         .sleep-stat-label {
-            font-size: 0.85rem;
+            font-size: clamp(0.65rem, 1vw, 0.85rem);
             color: var(--muted);
-            margin-top: 0.5rem;
-            line-height: 1.4;
+            margin-top: 0.3rem;
+            line-height: 1.3;
         }
 
         .sleep-desc {
             color: rgba(255, 255, 255, 0.7);
-            line-height: 1.8;
-            font-size: 1.05rem;
+            line-height: 1.7;
+            font-size: clamp(0.85rem, 1.2vw, 1.05rem);
         }
 
         .sleep-chart {
-            height: 400px;
+            height: 320px;
             position: relative;
             z-index: 2;
         }
@@ -643,7 +630,7 @@
         /* ===== COST SECTION ===== */
         .cost-section {
             min-height: 100vh;
-            padding: 4rem 2rem;
+            padding: 3rem 1rem;
             background: linear-gradient(180deg, var(--bg) 0%, #0a0a15 100%);
             display: flex;
             flex-direction: column;
@@ -660,13 +647,13 @@
 
         .cost-header {
             text-align: center;
-            margin-bottom: 4rem;
+            margin-bottom: 3rem;
             position: relative;
             z-index: 2;
         }
 
         .cost-header h2 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(1.6rem, 5vw, 3.5rem);
             font-weight: 700;
             font-family: 'Noto Serif SC', serif;
         }
@@ -674,7 +661,7 @@
         .cost-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
+            gap: 1rem;
             max-width: 1100px;
             margin: 0 auto;
             position: relative;
@@ -684,8 +671,8 @@
         .cost-card {
             background: rgba(255, 255, 255, 0.02);
             border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 20px;
-            padding: 3rem 2rem;
+            border-radius: 16px;
+            padding: 2rem 1rem;
             text-align: center;
             position: relative;
             overflow: hidden;
@@ -704,41 +691,35 @@
             transition: opacity 0.3s;
         }
 
-        .cost-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(255, 26, 26, 0.3);
-            box-shadow: 0 20px 40px rgba(255, 26, 26, 0.1);
-        }
-
         .cost-card:hover::before {
             opacity: 1;
         }
 
         .cost-number {
-            font-size: 4rem;
+            font-size: clamp(2.5rem, 6vw, 4rem);
             font-weight: 900;
             color: var(--work);
             line-height: 1;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.3rem;
             font-family: 'Inter', sans-serif;
         }
 
         .cost-unit {
-            font-size: 1.1rem;
+            font-size: clamp(0.8rem, 1.2vw, 1.1rem);
             color: var(--muted);
             font-weight: 300;
         }
 
         .cost-label {
-            font-size: 1.1rem;
+            font-size: clamp(0.9rem, 1.2vw, 1.1rem);
             font-weight: 600;
-            margin: 1rem 0 0.5rem;
+            margin: 0.8rem 0 0.3rem;
         }
 
         .cost-desc {
-            font-size: 0.9rem;
+            font-size: clamp(0.75rem, 1vw, 0.9rem);
             color: var(--muted);
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
         /* ===== END SECTION ===== */
@@ -748,7 +729,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 4rem 2rem;
+            padding: 3rem 1.5rem;
             background: radial-gradient(circle at center, rgba(255, 26, 26, 0.08) 0%, transparent 60%);
             position: relative;
             overflow: hidden;
@@ -767,29 +748,29 @@
         }
 
         .end-content h2 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(1.6rem, 5vw, 3.5rem);
             font-weight: 700;
             font-family: 'Noto Serif SC', serif;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             line-height: 1.3;
         }
 
         .end-content p {
-            font-size: 1.2rem;
+            font-size: clamp(0.95rem, 1.5vw, 1.2rem);
             color: var(--muted);
-            line-height: 1.8;
-            margin-bottom: 2rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
         }
 
         .end-cta {
             display: inline-block;
-            padding: 1rem 2.5rem;
+            padding: 0.8rem 2rem;
             background: linear-gradient(135deg, var(--work), var(--commute));
             color: white;
             text-decoration: none;
             border-radius: 50px;
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: clamp(0.9rem, 1.1vw, 1.1rem);
             transition: all 0.3s;
             box-shadow: 0 10px 30px rgba(255, 26, 26, 0.3);
             position: relative;
@@ -805,7 +786,7 @@
 
         /* ===== SOURCES ===== */
         .sources {
-            padding: 4rem 2rem;
+            padding: 3rem 1rem;
             background: #0a0a0f;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
@@ -816,29 +797,29 @@
         }
 
         .sources h3 {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 700;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             text-align: center;
             font-family: 'Noto Serif SC', serif;
         }
 
         .source-item {
-            padding: 1.2rem;
-            margin-bottom: 1rem;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
             background: rgba(255, 255, 255, 0.02);
             border-radius: 8px;
             border-left: 3px solid var(--work);
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--muted);
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
         .source-item strong {
             color: var(--text);
             display: block;
-            margin-bottom: 0.3rem;
-            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+            font-size: 0.85rem;
         }
 
         /* Animations */
@@ -857,30 +838,30 @@
             font-variant-numeric: tabular-nums;
         }
 
-        /* Scroll hint animation */
+        /* Scroll hint */
         .scroll-hint {
             position: fixed;
-            bottom: 5rem;
+            bottom: 4rem;
             left: 50%;
             transform: translateX(-50%);
             z-index: 9999;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.3rem;
             animation: fadeOut 0.5s ease-out 5s forwards;
             pointer-events: none;
         }
 
         .scroll-hint-text {
-            font-size: 0.75rem;
+            font-size: 0.65rem;
             color: var(--muted);
             letter-spacing: 0.1em;
         }
 
         .scroll-hint-arrow {
-            width: 24px;
-            height: 24px;
+            width: 18px;
+            height: 18px;
             border-right: 2px solid var(--muted);
             border-bottom: 2px solid var(--muted);
             transform: rotate(-45deg);
@@ -903,58 +884,30 @@
             }
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .data-float {
-                display: none;
-            }
-            .details-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .sleep-content {
-                grid-template-columns: 1fr;
-            }
-            .cost-grid {
-                grid-template-columns: 1fr;
-            }
-            .sleep-stats {
-                grid-template-columns: 1fr;
-            }
-            .day-bar {
-                height: 80px;
-            }
-            .nav-arrow {
-                display: none;
-            }
-            .page-indicators {
-                right: 1rem;
-            }
-        }
-
         /* ===== CHART WITH TEXT SIDE LAYOUT ===== */
         .content-split {
             display: flex;
             flex-direction: row;
             align-items: center;
-            gap: 3rem;
+            gap: 2rem;
             max-width: 1200px;
             margin: 0 auto;
             width: 100%;
             position: relative;
             z-index: 2;
-            padding: 0 2rem;
+            padding: 0 1rem;
         }
 
         .text-side {
-            flex: 0 0 380px;
+            flex: 0 0 320px;
             text-align: left;
         }
 
         .text-side h3 {
-            font-size: 1.6rem;
+            font-size: clamp(1.2rem, 2vw, 1.6rem);
             font-weight: 700;
             font-family: 'Noto Serif SC', serif;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             color: var(--text);
             line-height: 1.4;
         }
@@ -970,34 +923,34 @@
         }
 
         .text-side p {
-            font-size: 1rem;
+            font-size: clamp(0.85rem, 1.2vw, 1rem);
             color: rgba(255, 255, 255, 0.75);
-            line-height: 1.9;
-            margin-bottom: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
         }
 
         .text-side .insight-list {
             list-style: none;
             padding: 0;
-            margin: 1.5rem 0 0 0;
+            margin: 1rem 0 0 0;
         }
 
         .text-side .insight-list li {
             position: relative;
-            padding-left: 1.5rem;
-            margin-bottom: 0.9rem;
-            font-size: 0.95rem;
+            padding-left: 1.2rem;
+            margin-bottom: 0.6rem;
+            font-size: clamp(0.8rem, 1vw, 0.95rem);
             color: rgba(255, 255, 255, 0.7);
-            line-height: 1.7;
+            line-height: 1.6;
         }
 
         .text-side .insight-list li::before {
             content: '';
             position: absolute;
             left: 0;
-            top: 0.55rem;
-            width: 8px;
-            height: 8px;
+            top: 0.5rem;
+            width: 6px;
+            height: 6px;
             border-radius: 50%;
             background: var(--work);
             box-shadow: 0 0 8px rgba(255, 26, 26, 0.4);
@@ -1018,25 +971,479 @@
             margin: 0;
         }
 
-        /* 文字在右，图表在左的变体 */
         .content-split.reverse {
             flex-direction: row-reverse;
         }
 
-        /* 响应式 */
+        /* ===== 移动端适配 ===== */
         @media (max-width: 900px) {
             .content-split,
             .content-split.reverse {
                 flex-direction: column;
-                gap: 2rem;
+                gap: 1.5rem;
+                padding: 0 0.5rem;
             }
             .text-side {
                 flex: none;
                 width: 100%;
                 max-width: 100%;
+                order: 2;
+            }
+            .content-split.reverse .text-side {
+                order: 2;
             }
             .chart-side {
                 width: 100%;
+                order: 1;
+            }
+            .content-split.reverse .chart-side {
+                order: 1;
+            }
+            .global-chart {
+                height: 300px !important;
+            }
+            .sleep-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 2rem 1rem;
+            }
+            .sleep-chart {
+                height: 260px;
+            }
+            .details-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.6rem;
+            }
+            .cost-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            .sleep-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+            .day-bar {
+                height: 55px;
+            }
+            .data-float {
+                display: none;
+            }
+            .data-float.float-tc {
+                display: block;
+                top: 6%;
+                padding: 0.6rem 1rem;
+                border-radius: 10px;
+                transform: translateX(-50%);
+                background: rgba(5, 5, 8, 0.9);
+            }
+            .data-float.float-tc .number {
+                font-size: 1.5rem;
+            }
+            .data-float.float-tc .label {
+                font-size: 0.6rem;
+            }
+            .nav-arrow {
+                display: none;
+            }
+            .page-indicators {
+                right: 0.4rem;
+                gap: 6px;
+            }
+            .page-indicator {
+                width: 6px;
+                height: 6px;
+                border-width: 1.5px;
+            }
+            .particle-hero .hero-content {
+                padding: 0.8rem;
+            }
+            .particle-hero .big-number {
+                font-size: clamp(7rem, 22vw, 10rem);
+            }
+            .particle-hero .number-unit {
+                font-size: clamp(1.2rem, 3vw, 2rem);
+            }
+            .img-content {
+                padding: 1rem;
+            }
+            .img-content h2 {
+                font-size: clamp(1.5rem, 5vw, 2.5rem);
+            }
+            .timeline-section {
+                padding: 2rem 0.5rem;
+            }
+            .global-section {
+                padding: 2rem 0.5rem;
+            }
+            .cost-section {
+                padding: 2rem 0.5rem;
+            }
+            .end-section {
+                padding: 2rem 1rem;
+                min-height: 70vh;
+            }
+            .sleep-section {
+                min-height: 100vh;
+            }
+
+            /* 第8页 - 就业断层 */
+            .page#employment > div > div:first-of-type {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 0.6rem !important;
+            }
+            .page#employment > div > div:first-of-type > div {
+                padding: 1rem 0.6rem !important;
+                border-radius: 10px !important;
+            }
+            .page#employment > div > div:first-of-type > div > div:first-of-type {
+                font-size: 2rem !important;
+            }
+            .page#employment > div > div:first-of-type > div > div:nth-child(2) {
+                font-size: 0.7rem !important;
+            }
+            .page#employment > div > div:first-of-type > div > div:nth-child(3) {
+                font-size: 0.55rem !important;
+            }
+
+            /* 第10页 - 体制鸿沟 - 修复挤压 */
+            .page#wagegap > div > div:first-of-type {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 0.5rem !important;
+                margin-bottom: 0.6rem !important;
+            }
+            .page#wagegap > div > div:first-of-type > div {
+                padding: 0.8rem 0.4rem !important;
+                border-radius: 10px !important;
+                min-height: 0 !important;
+            }
+            .page#wagegap > div > div:first-of-type > div > div:first-of-type {
+                font-size: 0.75rem !important;
+                margin-bottom: 0.15rem !important;
+            }
+            .page#wagegap > div > div:first-of-type > div > div:nth-child(2) {
+                font-size: 1.4rem !important;
+                margin-bottom: 0.1rem !important;
+            }
+            .page#wagegap > div > div:first-of-type > div > div:nth-child(3) {
+                font-size: 0.5rem !important;
+                margin-bottom: 0.3rem !important;
+            }
+            .page#wagegap > div > div:first-of-type > div > div:last-child {
+                font-size: 0.5rem !important;
+                line-height: 1.2 !important;
+            }
+            .page#wagegap > div > div:nth-child(2) p {
+                font-size: 0.7rem !important;
+                line-height: 1.4 !important;
+            }
+            #wageGapChart {
+                height: 200px !important;
+            }
+            .page#wagegap > div {
+                padding: 1.5rem 0.8rem !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            /* 第8页 */
+            .page#employment > div > div:first-of-type {
+                gap: 0.4rem !important;
+            }
+            .page#employment > div > div:first-of-type > div {
+                padding: 0.7rem 0.3rem !important;
+                border-radius: 8px !important;
+            }
+            .page#employment > div > div:first-of-type > div > div:first-of-type {
+                font-size: 1.5rem !important;
+            }
+            .page#employment > div > div:first-of-type > div > div:nth-child(2) {
+                font-size: 0.6rem !important;
+            }
+            .page#employment > div > div:first-of-type > div > div:nth-child(3) {
+                font-size: 0.45rem !important;
+            }
+            .page#employment > div > div:nth-child(2) p {
+                font-size: 0.7rem !important;
+            }
+            #unemploymentChart {
+                height: 160px !important;
+            }
+
+            /* 第10页 - 更小屏幕 */
+            .page#wagegap > div > div:first-of-type {
+                gap: 0.35rem !important;
+            }
+            .page#wagegap > div > div:first-of-type > div {
+                padding: 0.6rem 0.25rem !important;
+                border-radius: 8px !important;
+            }
+            .page#wagegap > div > div:first-of-type > div > div:first-of-type {
+                font-size: 0.6rem !important;
+                margin-bottom: 0.1rem !important;
+            }
+            .page#wagegap > div > div:first-of-type > div > div:nth-child(2) {
+                font-size: 1.1rem !important;
+                margin-bottom: 0.05rem !important;
+            }
+            .page#wagegap > div > div:first-of-type > div > div:nth-child(3) {
+                font-size: 0.4rem !important;
+                margin-bottom: 0.2rem !important;
+            }
+            .page#wagegap > div > div:first-of-type > div > div:last-child {
+                font-size: 0.4rem !important;
+                line-height: 1.1 !important;
+            }
+            .page#wagegap > div > div:nth-child(2) p {
+                font-size: 0.6rem !important;
+            }
+            #wageGapChart {
+                height: 160px !important;
+            }
+            .page#wagegap > div {
+                padding: 1rem 0.6rem !important;
+            }
+            .page#wagegap > div > div:first-of-type + div + div {
+                height: 150px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .details-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.4rem;
+            }
+            .detail-card {
+                padding: 0.8rem 0.5rem;
+                border-radius: 8px;
+            }
+            .detail-hours {
+                font-size: 1.2rem;
+            }
+            .detail-desc {
+                font-size: 0.55rem;
+            }
+            .seg-label {
+                font-size: 0.5rem;
+            }
+            .seg-time {
+                font-size: 0.4rem;
+                bottom: 2px;
+            }
+            .day-bar {
+                height: 45px;
+                border-radius: 6px;
+            }
+            .sleep-stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.6rem;
+            }
+            .sleep-stat {
+                padding: 0.8rem;
+            }
+            .sleep-stat-value {
+                font-size: 1.5rem;
+            }
+            .data-float.float-tc .number {
+                font-size: 1.2rem;
+            }
+            .data-float.float-tc .label {
+                font-size: 0.5rem;
+            }
+            .page-indicators {
+                right: 0.3rem;
+                gap: 5px;
+            }
+            .page-indicator {
+                width: 5px;
+                height: 5px;
+                border-width: 1px;
+            }
+            .page-counter {
+                font-size: 0.6rem;
+                padding: 0.2rem 0.7rem;
+                bottom: 0.5rem;
+            }
+            .page-counter .current {
+                font-size: 0.7rem;
+            }
+            .global-chart {
+                height: 250px !important;
+            }
+            .sleep-chart {
+                height: 220px;
+            }
+            .scroll-hint {
+                bottom: 3rem;
+            }
+            .scroll-hint-text {
+                font-size: 0.5rem;
+            }
+            .scroll-hint-arrow {
+                width: 14px;
+                height: 14px;
+            }
+            .text-side h3 {
+                font-size: 1.1rem;
+            }
+            .text-side p {
+                font-size: 0.8rem;
+            }
+            .text-side .insight-list li {
+                font-size: 0.75rem;
+                padding-left: 1rem;
+            }
+            .text-side .insight-list li::before {
+                width: 5px;
+                height: 5px;
+                top: 0.4rem;
+            }
+            .cost-number {
+                font-size: 2rem;
+            }
+            .cost-card {
+                padding: 1.2rem 0.8rem;
+            }
+            .img-content p {
+                font-size: 0.8rem;
+            }
+            .particle-hero .hero-context p {
+                font-size: 0.8rem;
+            }
+            .particle-hero .number-unit {
+                font-size: 1rem;
+            }
+            .particle-hero .big-number {
+                font-size: clamp(5rem, 16vw, 7rem);
+            }
+
+            /* 第8页 - 极小屏 */
+            .page#employment > div > div:first-of-type {
+                gap: 0.3rem !important;
+            }
+            .page#employment > div > div:first-of-type > div {
+                padding: 0.5rem 0.2rem !important;
+                border-radius: 6px !important;
+            }
+            .page#employment > div > div:first-of-type > div > div:first-of-type {
+                font-size: 1.2rem !important;
+            }
+            .page#employment > div > div:first-of-type > div > div:nth-child(2) {
+                font-size: 0.5rem !important;
+            }
+            .page#employment > div > div:first-of-type > div > div:nth-child(3) {
+                font-size: 0.4rem !important;
+            }
+            .page#employment > div > div:nth-child(2) p {
+                font-size: 0.6rem !important;
+                padding: 0.25rem 0.4rem !important;
+            }
+            #unemploymentChart {
+                height: 130px !important;
+            }
+
+            /* 第10页 - 极小屏 */
+            .page#wagegap > div > div:first-of-type {
+                gap: 0.25rem !important;
+            }
+            .page#wagegap > div > div:first-of-type > div {
+                padding: 0.4rem 0.15rem !important;
+                border-radius: 6px !important;
+            }
+            .page#wagegap > div > div:first-of-type > div > div:first-of-type {
+                font-size: 0.5rem !important;
+                margin-bottom: 0.05rem !important;
+            }
+            .page#wagegap > div > div:first-of-type > div > div:nth-child(2) {
+                font-size: 0.9rem !important;
+                margin-bottom: 0.05rem !important;
+            }
+            .page#wagegap > div > div:first-of-type > div > div:nth-child(3) {
+                font-size: 0.35rem !important;
+                margin-bottom: 0.15rem !important;
+            }
+            .page#wagegap > div > div:first-of-type > div > div:last-child {
+                font-size: 0.35rem !important;
+                line-height: 1 !important;
+            }
+            .page#wagegap > div > div:nth-child(2) p {
+                font-size: 0.5rem !important;
+            }
+            #wageGapChart {
+                height: 120px !important;
+            }
+            .page#wagegap > div {
+                padding: 0.8rem 0.4rem !important;
+            }
+            .page#wagegap > div > div:first-of-type + div + div {
+                height: 120px !important;
+            }
+
+            /* 家庭与社交 */
+            .page#family > div > div:first-of-type {
+                grid-template-columns: 1fr !important;
+                gap: 0.5rem !important;
+            }
+            .page#family > div > div:first-of-type > div {
+                padding: 1rem 0.8rem !important;
+            }
+            .page#family > div > div:first-of-type > div > div:first-of-type {
+                font-size: 2rem !important;
+            }
+            .page#family > div > div:first-of-type > div > div:nth-child(2) {
+                font-size: 0.85rem !important;
+            }
+            .page#family > div > div:first-of-type > div > div:nth-child(3) {
+                font-size: 0.7rem !important;
+            }
+            .page#family > div > div:nth-child(2) p {
+                font-size: 0.7rem !important;
+            }
+        }
+
+        /* Sources 页面 */
+        @media (max-width: 768px) {
+            .page#sources > div {
+                padding: 2rem 1rem !important;
+            }
+            .page#sources > div > div:first-of-type h2 {
+                font-size: 1.5rem !important;
+            }
+            .page#sources > div > div:first-of-type p {
+                font-size: 0.8rem !important;
+            }
+            .page#sources > div > div:last-child {
+                max-height: 50vh !important;
+            }
+            .source-item {
+                padding: 0.8rem !important;
+                font-size: 0.7rem !important;
+            }
+            .source-item strong {
+                font-size: 0.75rem !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page#sources > div {
+                padding: 1.5rem 0.8rem !important;
+            }
+            .page#sources > div > div:first-of-type h2 {
+                font-size: 1.2rem !important;
+            }
+            .page#sources > div > div:first-of-type p {
+                font-size: 0.7rem !important;
+            }
+            .page#sources > div > div:last-child {
+                max-height: 45vh !important;
+            }
+            .source-item {
+                padding: 0.6rem !important;
+                font-size: 0.6rem !important;
+                border-left-width: 2px !important;
+            }
+            .source-item strong {
+                font-size: 0.65rem !important;
             }
         }
     </style>
@@ -1047,7 +1454,7 @@
 
     <!-- Scroll hint -->
     <div class="scroll-hint" id="scrollHint">
-        <span class="scroll-hint-text">向右滑动或滚轮翻页</span>
+        <span class="scroll-hint-text">左右滑动翻页</span>
         <div class="scroll-hint-arrow"></div>
     </div>
 
@@ -1065,7 +1472,7 @@
 
     <div class="horizontal-scroll-container" id="scrollContainer">
 
-        <!-- ===== PAGE 1: PARTICLE HERO - PRESSURE BUILDING ===== -->
+        <!-- ===== PAGE 1: PARTICLE HERO ===== -->
         <section class="page particle-hero" id="hero">
             <canvas class="particle-canvas" id="heroParticles"></canvas>
             <div class="hero-content">
@@ -1080,8 +1487,6 @@
                 </div>
             </div>
         </section>
-
-        
 
         <!-- ===== PAGE 2: 工时趋势 ===== -->
         <section class="page global-section" id="workhours">
@@ -1109,11 +1514,8 @@
             </div>
         </section>
 
-
-
         <!-- ===== PAGE 3: GLOBAL COMPARISON ===== -->
         <section class="page global-section" id="global">
-            <!-- 粒子效果已移除 -->
             <div class="global-header fade-up">
                 <h2>全球工时对比</h2>
                 <p>中国年工作2169小时，消费率仅39.4%——高投入、低回报的悖论</p>
@@ -1137,9 +1539,8 @@
                 </div>
             </div>
         </section>
-        
 
-        <!-- ===== PAGE 4: COMMUTE - CROWDED SUBWAY WITH PARTICLES ===== -->
+        <!-- ===== PAGE 4: COMMUTE ===== -->
         <section class="page img-section" id="commute">
             <div class="img-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/5b0988e595225.cdn.sohucs.com/6c3867b72e3b10fc8e0086cbe523d0af299ae93e.jpeg');"></div>
             <canvas class="particle-canvas" id="commuteParticles"></canvas>
@@ -1166,9 +1567,7 @@
             </div>
         </section>
 
-        
-
-        <!-- ===== PAGE 5: TIMELINE WITH PARTICLES ===== -->
+        <!-- ===== PAGE 5: TIMELINE ===== -->
         <section class="page timeline-section" id="timeline">
             <canvas class="timeline-particles" id="timelineParticles"></canvas>
             <div class="timeline-header fade-up">
@@ -1217,10 +1616,9 @@
             </div>
         </section>
 
-        <!-- ===== PAGE 6: SLEEP CRISIS WITH PARTICLES ===== -->
+        <!-- ===== PAGE 6: SLEEP CRISIS ===== -->
         <section class="page sleep-section" id="sleep">
             <div class="sleep-bg-img" style="background-image: url('https://kimi-web-img.moonshot.cn/img/tongjumchew.com/6174a4b40e5a2f270166c3c32881b833d548d01c.jpg');"></div>
-            <!-- 粒子效果已移除 -->
             <div class="sleep-overlay"></div>
 
             <div class="sleep-content">
@@ -1244,12 +1642,9 @@
             </div>
         </section>
 
-        
-
         <!-- ===== PAGE 7: EXHAUSTED WORKER ===== -->
         <section class="page img-section" id="exhausted">
             <div class="img-bg" style="background-image: url('https://kimi-web-img.moonshot.cn/img/assets.699pic.com/5bc4d17c8b38484bce965c7f754c544e96415353.v2');"></div>
-            <!-- 粒子效果已移除 -->
             <div class="img-overlay"></div>
 
             <div class="data-float float-tl">
@@ -1273,150 +1668,143 @@
             </div>
         </section>
 
-        
-
         <!-- ===== PAGE 8: 就业断层 ===== -->
         <section class="page" id="employment" style="background: linear-gradient(135deg, #0a0a15 0%, #1a0a1a 100%); position: relative; overflow: hidden;">
             <div style="position: absolute; inset: 0; background: radial-gradient(circle at 30% 50%, rgba(255, 26, 26, 0.08) 0%, transparent 50%);"></div>
-            <div style="position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; width: 100%; display: flex; flex-direction: column; justify-content: center; height: 100vh;">
-                <div class="fade-up" style="text-align: center; margin-bottom: 2rem;">
-                    <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; font-family: 'Noto Serif SC', serif; margin-bottom: 0.5rem;">就业断层：青年失业率是整体的3倍</h2>
-                    <p style="color: var(--muted); font-size: 1.1rem;">2026年4月国家统计局数据——年龄越轻，失业风险越高</p>
+            <div style="position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 2rem 1.2rem; width: 100%; display: flex; flex-direction: column; justify-content: center; height: 100vh;">
+                <div class="fade-up" style="text-align: center; margin-bottom: 1.2rem;">
+                    <h2 style="font-size: clamp(1.4rem, 4vw, 3.5rem); font-weight: 700; font-family: 'Noto Serif SC', serif; margin-bottom: 0.3rem;">就业断层：青年失业率是整体的3倍</h2>
+                    <p style="color: var(--muted); font-size: clamp(0.8rem, 1.5vw, 1.1rem);">2026年4月国家统计局数据——年龄越轻，失业风险越高</p>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
-                    <div class="fade-up" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.5rem 1rem; text-align: center;">
-                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ff4757, #ff6b35);border-radius: 1px;"></div>
-                        <div style="font-size: 2.8rem; font-weight: 900; color: #ff4757; line-height: 1; margin-bottom: 0.3rem;" class="count-up" data-target="16.3">0</div>
-                        <div style="font-size: 0.85rem; color: var(--muted); line-height: 1.4;">% 16-24岁<br>青年失业率</div>
-                        <div style="font-size: 0.7rem; color: #666; margin-top: 0.3rem;">国家统计局 2026.4</div>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-bottom: 1rem;">
+                    <div class="fade-up" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.2rem 0.8rem; text-align: center; position: relative;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ff4757, #ff6b35);border-radius: 2px 2px 0 0;"></div>
+                        <div style="font-size: 2.5rem; font-weight: 900; color: #ff4757; line-height: 1; margin-bottom: 0.2rem;" class="count-up" data-target="16.3">0</div>
+                        <div style="font-size: 0.75rem; color: var(--muted); line-height: 1.3;">% 16-24岁<br>青年失业率</div>
+                        <div style="font-size: 0.6rem; color: #666; margin-top: 0.2rem;">国家统计局 2026.4</div>
                     </div>
-                    <div class="fade-up" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.5rem 1rem; text-align: center;">
-                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ff6b35, #ffa502);border-radius: 1px"></div>
-                        <div style="font-size: 2.8rem; font-weight: 900; color: #ff6b35; line-height: 1; margin-bottom: 0.3rem;" class="count-up" data-target="5.2">0</div>
-                        <div style="font-size: 0.85rem; color: var(--muted); line-height: 1.4;">% 全国城镇<br>调查失业率</div>
-                        <div style="font-size: 0.7rem; color: #666; margin-top: 0.3rem;">同期基准</div>
+                    <div class="fade-up" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.2rem 0.8rem; text-align: center; position: relative;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ff6b35, #ffa502);border-radius: 2px 2px 0 0;"></div>
+                        <div style="font-size: 2.5rem; font-weight: 900; color: #ff6b35; line-height: 1; margin-bottom: 0.2rem;" class="count-up" data-target="5.2">0</div>
+                        <div style="font-size: 0.75rem; color: var(--muted); line-height: 1.3;">% 全国城镇<br>调查失业率</div>
+                        <div style="font-size: 0.6rem; color: #666; margin-top: 0.2rem;">同期基准</div>
                     </div>
-                    <div class="fade-up" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.5rem 1rem; text-align: center;">
-                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ffa502, #4a90d9);border-radius: 1px"></div>
-                        <div style="font-size: 2.8rem; font-weight: 900; color: #ffa502; line-height: 1; margin-bottom: 0.3rem;" class="count-up" data-target="3.1">0</div>
-                        <div style="font-size: 0.85rem; color: var(--muted); line-height: 1.4;">倍 青年/整体<br>失业率倍数</div>
-                        <div style="font-size: 0.7rem; color: #666; margin-top: 0.3rem;">结构性断层</div>
+                    <div class="fade-up" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.2rem 0.8rem; text-align: center; position: relative;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ffa502, #4a90d9);border-radius: 2px 2px 0 0;"></div>
+                        <div style="font-size: 2.5rem; font-weight: 900; color: #ffa502; line-height: 1; margin-bottom: 0.2rem;" class="count-up" data-target="3.1">0</div>
+                        <div style="font-size: 0.75rem; color: var(--muted); line-height: 1.3;">倍 青年/整体<br>失业率倍数</div>
+                        <div style="font-size: 0.6rem; color: #666; margin-top: 0.2rem;">结构性断层</div>
                     </div>
-                    <div class="fade-up" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.5rem 1rem; text-align: center;">
-                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #4a90d9,#5cb85c );border-radius: 1px"></div>
-                        <div style="font-size: 2.8rem; font-weight: 900; color: #4a90d9; line-height: 1; margin-bottom: 0.3rem;" class="count-up" data-target="4.2">0</div>
-                        <div style="font-size: 0.85rem; color: var(--muted); line-height: 1.4;">% 30-59岁<br>中年失业率</div>
-                        <div style="font-size: 0.7rem; color: #666; margin-top: 0.3rem;">相对稳定</div>
+                    <div class="fade-up" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.2rem 0.8rem; text-align: center; position: relative;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #4a90d9,#5cb85c );border-radius: 2px 2px 0 0;"></div>
+                        <div style="font-size: 2.5rem; font-weight: 900; color: #4a90d9; line-height: 1; margin-bottom: 0.2rem;" class="count-up" data-target="4.2">0</div>
+                        <div style="font-size: 0.75rem; color: var(--muted); line-height: 1.3;">% 30-59岁<br>中年失业率</div>
+                        <div style="font-size: 0.6rem; color: #666; margin-top: 0.2rem;">相对稳定</div>
                     </div>
                 </div>
-                <div class="fade-up" style="background: rgba(255, 26, 26, 0.05); border: 1px solid rgba(255, 26, 26, 0.15); border-radius: 12px; padding: 1rem 1.5rem; text-align: center; margin-bottom: 1rem;">
-                    <p style="color: rgba(255,255,255,0.8); line-height: 1.6; font-size: 0.95rem;">
+                <div class="fade-up" style="background: rgba(255, 26, 26, 0.05); border: 1px solid rgba(255, 26, 26, 0.15); border-radius: 10px; padding: 0.6rem 1rem; text-align: center; margin-bottom: 0.8rem;">
+                    <p style="color: rgba(255,255,255,0.8); line-height: 1.5; font-size: clamp(0.8rem, 1vw, 0.95rem);">
                         16-24岁青年失业率<strong style="color: #ff4757;">16.3%</strong>，是全国整体失业率<strong style="color: #ff4757;">5.2%</strong>的3.1倍。<br>
-                        这意味着每6个青年中就有1个失业——而30-59岁中年群体失业率仅<strong style="color: #4a90d9;">4.2%</strong>。
+                        每6个青年中就有1个失业——而30-59岁中年群体失业率仅<strong style="color: #4a90d9;">4.2%</strong>。
                     </p>
                 </div>
-                <div id="unemploymentChart" style="width: 100%; height: 240px;"></div>
+                <div id="unemploymentChart" style="width: 100%; height: 200px;"></div>
             </div>
         </section>
-
-        
 
         <!-- ===== PAGE 9: 家庭与社交 ===== -->
         <section class="page" id="family" style="background: linear-gradient(135deg, #0a0a15 0%, #0f1a0f 100%); position: relative; overflow: hidden;">
             <div style="position: absolute; inset: 0; background: radial-gradient(circle at 70% 50%, rgba(92, 184, 92, 0.06) 0%, transparent 50%);"></div>
-            <div style="position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; width: 100%; display: flex; flex-direction: column; justify-content: center; height: 100vh;">
-                <div class="fade-up" style="text-align: center; margin-bottom: 2rem;">
-                    <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; font-family: 'Noto Serif SC', serif; margin-bottom: 0.5rem;">被挤压的亲情与社交</h2>
-                    <p style="color: var(--muted); font-size: 1.1rem;">工作侵占的不只是时间，还有维系关系的温度</p>
+            <div style="position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 2rem 1.2rem; width: 100%; display: flex; flex-direction: column; justify-content: center; height: 100vh;">
+                <div class="fade-up" style="text-align: center; margin-bottom: 1.2rem;">
+                    <h2 style="font-size: clamp(1.4rem, 4vw, 3.5rem); font-weight: 700; font-family: 'Noto Serif SC', serif; margin-bottom: 0.3rem;">被挤压的亲情与社交</h2>
+                    <p style="color: var(--muted); font-size: clamp(0.8rem, 1.5vw, 1.1rem);">工作侵占的不只是时间，还有维系关系的温度</p>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 1.5rem;">
-                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 2rem 1.5rem; text-align: center; position: relative; overflow: hidden;">
-                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ff4757, #ff6b35);"></div>
-                        <div style="font-size: 3.5rem; font-weight: 900; color: #ff4757; line-height: 1; margin: 0.5rem 0 0.3rem;" class="count-up" data-target="67">0</div>
-                        <div style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;">% 每周陪伴家人<br>不足10小时</div>
-                        <div style="font-size: 0.85rem; color: var(--muted); line-height: 1.5;">超过三分之二的职场人，与家人相处时间严重不足</div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1rem;">
+                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 1.5rem 1rem; text-align: center; position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ff4757, #ff6b35);border-radius: 2px 2px 0 0;"></div>
+                        <div style="font-size: 3rem; font-weight: 900; color: #ff4757; line-height: 1; margin: 0.3rem 0 0.2rem;" class="count-up" data-target="67">0</div>
+                        <div style="font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem;">% 每周陪伴家人<br>不足10小时</div>
+                        <div style="font-size: 0.75rem; color: var(--muted); line-height: 1.4;">超过三分之二的职场人</div>
                     </div>
-                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 2rem 1.5rem; text-align: center; position: relative; overflow: hidden;">
-                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ff6b35, #ffa502);"></div>
-                        <div style="font-size: 3.5rem; font-weight: 900; color: #ff6b35; line-height: 1; margin: 0.5rem 0 0.3rem;" class="count-up" data-target="54">0</div>
-                        <div style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;">% 社交活动<br>几乎为零</div>
-                        <div style="font-size: 0.85rem; color: var(--muted); line-height: 1.5;">超过半数职场人，除工作外几乎没有社交，朋友圈持续萎缩</div>
+                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 1.5rem 1rem; text-align: center; position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ff6b35, #ffa502);border-radius: 2px 2px 0 0;"></div>
+                        <div style="font-size: 3rem; font-weight: 900; color: #ff6b35; line-height: 1; margin: 0.3rem 0 0.2rem;" class="count-up" data-target="54">0</div>
+                        <div style="font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem;">% 社交活动<br>几乎为零</div>
+                        <div style="font-size: 0.75rem; color: var(--muted); line-height: 1.4;">朋友圈持续萎缩</div>
                     </div>
-                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 2rem 1.5rem; text-align: center; position: relative; overflow: hidden;">
-                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ffa502, #5cb85c);"></div>
-                        <div style="font-size: 3.5rem; font-weight: 900; color: #5cb85c; line-height: 1; margin: 0.5rem 0 0.3rem;" class="count-up" data-target="42">0</div>
-                        <div style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;">% 因加班<br>错过重要家庭时刻</div>
-                        <div style="font-size: 0.85rem; color: var(--muted); line-height: 1.5;">孩子的生日、父母的体检、伴侣的纪念日——无数遗憾</div>
+                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 1.5rem 1rem; text-align: center; position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ffa502, #5cb85c);border-radius: 2px 2px 0 0;"></div>
+                        <div style="font-size: 3rem; font-weight: 900; color: #5cb85c; line-height: 1; margin: 0.3rem 0 0.2rem;" class="count-up" data-target="42">0</div>
+                        <div style="font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem;">% 因加班<br>错过重要家庭时刻</div>
+                        <div style="font-size: 0.75rem; color: var(--muted); line-height: 1.4;">孩子的生日、父母的体检</div>
                     </div>
                 </div>
-                <div class="fade-up" style="text-align: center; background: rgba(92, 184, 92, 0.05); border: 1px solid rgba(92, 184, 92, 0.1); border-radius: 12px; padding: 1rem 1.5rem;">
-                    <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.6;">
+                <div class="fade-up" style="text-align: center; background: rgba(92, 184, 92, 0.05); border: 1px solid rgba(92, 184, 92, 0.1); border-radius: 10px; padding: 0.6rem 1rem;">
+                    <p style="color: rgba(255,255,255,0.7); font-size: clamp(0.75rem, 1vw, 0.9rem); line-height: 1.5;">
                         2025年城镇居民消费结构中，食品烟酒占<strong style="color: #ff4757;">28.3%</strong>、居住占<strong style="color: #ff4757;">22.6%</strong>、交通通信占<strong style="color: #ff4757;">14.6%</strong>，三项生存型支出合计<strong style="color: #ff4757;">65.5%</strong>。
-                        教育文化娱乐仅占<strong style="color: #4a90d9;">12.0%</strong>——休闲空间被严重挤压。恩格尔系数<strong style="color: #ffa502;">29.3%</strong>，时间被压缩，消费也被压缩。
+                        教育文化娱乐仅占<strong style="color: #4a90d9;">12.0%</strong>——休闲空间被严重挤压。
                     </p>
                 </div>
             </div>
         </section>
-
-        
 
         <!-- ===== PAGE 10: 体制鸿沟 ===== -->
         <section class="page" id="wagegap" style="background: linear-gradient(135deg, #0a0a15 0%, #1a1510 100%); position: relative; overflow: hidden;">
             <div style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 30%, rgba(255, 107, 53, 0.06) 0%, transparent 50%);"></div>
-            <div style="position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; width: 100%; display: flex; flex-direction: column; justify-content: center; height: 100vh;">
-                <div class="fade-up" style="text-align: center; margin-bottom: 2rem;">
-                    <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; font-family: 'Noto Serif SC', serif; margin-bottom: 0.5rem;">体制鸿沟：同样的时间，不同的回报</h2>
-                    <p style="color: var(--muted); font-size: 1.1rem;">2025年国家统计局数据——非私营 vs 私营，行业间差距高达4倍</p>
+            <div style="position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; width: 100%; display: flex; flex-direction: column; justify-content: center; height: 100vh;">
+                <div class="fade-up" style="text-align: center; margin-bottom: 1rem;">
+                    <h2 style="font-size: clamp(1.4rem, 4vw, 3.5rem); font-weight: 700; font-family: 'Noto Serif SC', serif; margin-bottom: 0.2rem;">体制鸿沟：同样的时间，不同的回报</h2>
+                    <p style="color: var(--muted); font-size: clamp(0.75rem, 1.5vw, 1.1rem);">2025年国家统计局数据——非私营 vs 私营，行业间差距高达4倍</p>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
-                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.5rem 1rem; text-align: center;">
-                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #4a90d9, #ff6b35);"></div>
-                        <div style="font-size: 1.1rem; font-weight: 700; color: #4a90d9; margin-bottom: 0.5rem;">非私营单位</div>
-                        <div style="font-size: 2rem; font-weight: 900; color: #e8e8e8; line-height: 1; margin-bottom: 0.3rem;" class="count-up" data-target="129441">0</div>
-                        <div style="font-size: 0.75rem; color: var(--muted); margin-bottom: 0.8rem;">元/年 平均工资</div>
-                        <div style="font-size: 0.75rem; color: rgba(255,255,255,0.5); line-height: 1.4; text-align: left;">
+                <!-- 四个数据块 - 使用 flex 确保均匀分布 -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-bottom: 0.8rem; width: 100%;">
+                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1rem 0.5rem; text-align: center; position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 120px;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #4a90d9, #ff6b35);border-radius: 2px 2px 0 0;"></div>
+                        <div style="font-size: 1rem; font-weight: 700; color: #4a90d9; margin-bottom: 0.2rem;">非私营单位</div>
+                        <div style="font-size: 1.8rem; font-weight: 900; color: #e8e8e8; line-height: 1.1; margin-bottom: 0.1rem;" class="count-up" data-target="129441">0</div>
+                        <div style="font-size: 0.6rem; color: var(--muted); margin-bottom: 0.3rem;">元/年 平均工资</div>
+                        <div style="font-size: 0.6rem; color: rgba(255,255,255,0.5); line-height: 1.3;">
                             • 信息业248,752元<br>• 住宿餐饮62,461元
                         </div>
                     </div>
-                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.5rem 1rem; text-align: center;">
-                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #ff6b35, #ff4757);"></div>
-                        <div style="font-size: 1.1rem; font-weight: 700; color: #ff6b35; margin-bottom: 0.5rem;">私营单位</div>
-                        <div style="font-size: 2rem; font-weight: 900; color: #e8e8e8; line-height: 1; margin-bottom: 0.3rem;" class="count-up" data-target="71590">0</div>
-                        <div style="font-size: 0.75rem; color: var(--muted); margin-bottom: 0.8rem;">元/年 平均工资</div>
-                        <div style="font-size: 0.75rem; color: rgba(255,255,255,0.5); line-height: 1.4; text-align: left;">
+                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1rem 0.5rem; text-align: center; position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 120px;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ff6b35, #ff4757);border-radius: 2px 2px 0 0;"></div>
+                        <div style="font-size: 1rem; font-weight: 700; color: #ff6b35; margin-bottom: 0.2rem;">私营单位</div>
+                        <div style="font-size: 1.8rem; font-weight: 900; color: #e8e8e8; line-height: 1.1; margin-bottom: 0.1rem;" class="count-up" data-target="71590">0</div>
+                        <div style="font-size: 0.6rem; color: var(--muted); margin-bottom: 0.3rem;">元/年 平均工资</div>
+                        <div style="font-size: 0.6rem; color: rgba(255,255,255,0.5); line-height: 1.3;">
                             • 仅为非私营55.2%<br>• 同工时不同回报
                         </div>
                     </div>
-                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.5rem 1rem; text-align: center;">
-                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #ff4757, #5cb85c);"></div>
-                        <div style="font-size: 1.1rem; font-weight: 700; color: #ff4757; margin-bottom: 0.5rem;">体制鸿沟</div>
-                        <div style="font-size: 2rem; font-weight: 900; color: #e8e8e8; line-height: 1; margin-bottom: 0.3rem;" class="count-up" data-target="1.81">0</div>
-                        <div style="font-size: 0.75rem; color: var(--muted); margin-bottom: 0.8rem;">倍 非私营/私营</div>
-                        <div style="font-size: 0.75rem; color: rgba(255,255,255,0.5); line-height: 1.4; text-align: left;">
+                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1rem 0.5rem; text-align: center; position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 120px;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #ff4757, #5cb85c);border-radius: 2px 2px 0 0;"></div>
+                        <div style="font-size: 1rem; font-weight: 700; color: #ff4757; margin-bottom: 0.2rem;">体制鸿沟</div>
+                        <div style="font-size: 1.8rem; font-weight: 900; color: #e8e8e8; line-height: 1.1; margin-bottom: 0.1rem;" class="count-up" data-target="1.81">0</div>
+                        <div style="font-size: 0.6rem; color: var(--muted); margin-bottom: 0.3rem;">倍 非私营/私营</div>
+                        <div style="font-size: 0.6rem; color: rgba(255,255,255,0.5); line-height: 1.3;">
                             • 差距57,851元/年<br>• 每月少赚4,821元
                         </div>
                     </div>
-                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.5rem 1rem; text-align: center;">
-                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #5cb85c, #4a90d9);"></div>
-                        <div style="font-size: 1.1rem; font-weight: 700; color: #5cb85c; margin-bottom: 0.5rem;">行业鸿沟</div>
-                        <div style="font-size: 2rem; font-weight: 900; color: #e8e8e8; line-height: 1; margin-bottom: 0.3rem;" class="count-up" data-target="3.98">0</div>
-                        <div style="font-size: 0.75rem; color: var(--muted); margin-bottom: 0.8rem;">倍 最高/最低</div>
-                        <div style="font-size: 0.75rem; color: rgba(255,255,255,0.5); line-height: 1.4; text-align: left;">
+                    <div class="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1rem 0.5rem; text-align: center; position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 120px;">
+                        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #5cb85c, #4a90d9);border-radius: 2px 2px 0 0;"></div>
+                        <div style="font-size: 1rem; font-weight: 700; color: #5cb85c; margin-bottom: 0.2rem;">行业鸿沟</div>
+                        <div style="font-size: 1.8rem; font-weight: 900; color: #e8e8e8; line-height: 1.1; margin-bottom: 0.1rem;" class="count-up" data-target="3.98">0</div>
+                        <div style="font-size: 0.6rem; color: var(--muted); margin-bottom: 0.3rem;">倍 最高/最低</div>
+                        <div style="font-size: 0.6rem; color: rgba(255,255,255,0.5); line-height: 1.3;">
                             • IT vs 住宿餐饮<br>• 差距186,291元/年
                         </div>
                     </div>
                 </div>
-                
-                <div class="fade-up" style="text-align: center;">
-                    <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.6;">
+
+                <div class="fade-up" style="text-align: center; margin-bottom: 0.6rem;">
+                    <p style="color: var(--muted); font-size: clamp(0.7rem, 1vw, 0.9rem); line-height: 1.5;">
                         私营单位劳动者收入仅为非私营的 <strong style="color: #ff4757;">55.2%</strong>——"被压缩的生活边界"在私营领域更为残酷。
                     </p>
                 </div>
-                <div id="wageGapChart" style="width: 100%; height: 320px; margin-bottom: 0.8rem;"></div>
+                <div id="wageGapChart" style="width: 100%; height: 260px;"></div>
             </div>
         </section>
-
-        
 
         <!-- ===== PAGE 11: 重新探索 ===== -->
         <section class="page end-section" id="end">
@@ -1428,35 +1816,26 @@
             </div>
         </section>
 
-        
-        <!-- ===== PAGE 12: 数据来源与伦理声明 ===== -->
+        <!-- ===== PAGE 12: 数据来源 ===== -->
         <section class="page" id="sources" style="background: #0a0a0f; position: relative; overflow: hidden;">
             <div style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 30%, rgba(255, 26, 26, 0.04) 0%, transparent 50%);"></div>
-            <div style="position: relative; z-index: 2; max-width: 900px; margin: 0 auto; padding: 4rem 2rem; width: 100%; display: flex; flex-direction: column; justify-content: center; height: 100vh; overflow-y: auto;">
-                <div class="fade-up visible" style="text-align: center; margin-bottom: 2.5rem;">
-                    <h2 style="font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; font-family: 'Noto Serif SC', serif; margin-bottom: 0.5rem;">数据来源与伦理声明</h2>
-                    <p style="color: var(--muted); font-size: 1rem;">本作品所有数据均来自公开渠道，遵循数据伦理与可视化规范</p>
+            <div style="position: relative; z-index: 2; max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; width: 100%; display: flex; flex-direction: column; justify-content: center; height: 100vh; overflow-y: auto;">
+                <div class="fade-up visible" style="text-align: center; margin-bottom: 2rem;">
+                    <h2 style="font-size: clamp(1.5rem, 3.5vw, 2.5rem); font-weight: 700; font-family: 'Noto Serif SC', serif; margin-bottom: 0.3rem;">数据来源与伦理声明</h2>
+                    <p style="color: var(--muted); font-size: clamp(0.8rem, 1.2vw, 1rem);">本作品所有数据均来自公开渠道，遵循数据伦理与可视化规范</p>
                 </div>
-                <div class="fade-up visible" style="max-height: 60vh; overflow-y: auto; padding-right: 1rem;">
+                <div class="fade-up visible" style="max-height: 55vh; overflow-y: auto; padding-right: 0.5rem;">
                     <div class="source-item">
                         <strong>【国家统计局】月度数据</strong>
-                        城镇调查失业率、企业就业人员周平均工作时间（2023年6月-2026年5月），16-24岁青年失业率16.3%（2026年4月），https://data.stats.gov.cn/
+                        城镇调查失业率、企业就业人员周平均工作时间（2023年6月-2026年5月），16-24岁青年失业率16.3%（2026年4月）
                     </div>
                     <div class="source-item">
                         <strong>【国家统计局】年度数据</strong>
-                        2025年城镇非私营单位就业人员年平均工资129,441元、私营单位71,590元；分行业工资数据，https://data.stats.gov.cn/
+                        2025年城镇非私营单位就业人员年平均工资129,441元、私营单位71,590元；分行业工资数据
                     </div>
                     <div class="source-item">
                         <strong>【国家统计局】季度数据</strong>
-                        2025年第四季度居民人均可支配收入、消费支出结构数据（食品28.3%、居住22.6%、交通通信14.6%），https://data.stats.gov.cn/
-                    </div>
-                    <div class="source-item">
-                        <strong>【国家统计局】年度数据</strong>
-                        2025年国内旅游总花费63,003亿元、人均花费1,024.8元，https://data.stats.gov.cn/
-                    </div>
-                    <div class="source-item">
-                        <strong>【国家统计局】年度数据</strong>
-                        居民消费价格分类指数（2025年），食品烟酒CPI 99.3、居住CPI 100.1、交通通信CPI 97.4，https://data.stats.gov.cn/
+                        2025年第四季度居民人均可支配收入、消费支出结构数据（食品28.3%、居住22.6%、交通通信14.6%）
                     </div>
                     <div class="source-item">
                         <strong>【研究报告】中国睡眠研究会</strong>
@@ -1467,16 +1846,8 @@
                         《2025职场人加班情况调研报告》，38.7%职场人几乎每天加班，2025年发布
                     </div>
                     <div class="source-item">
-                        <strong>【研究报告】弗若斯特沙利文</strong>
-                        2025中国被芯白皮书，一线城市通勤时间数据，2025年4月
-                    </div>
-                    <div class="source-item">
-                        <strong>图片素材来源</strong>
-                        Shutterstock、搜狐网、摄图网等公开平台，仅用于教育目的的数据可视化叙事，符合合理使用原则。
-                    </div>
-                    <div class="source-item">
                         <strong>数据伦理说明</strong>
-                        本作品核心数据来自国家统计局官方发布（2025-2026年），其他数据来自已发布的权威研究报告，不涉及个人隐私。可视化设计遵循感知心理学原则，连续数据使用连续色阶，分类数据使用区分色，避免视觉误导。所有引用数据均标注来源，如有误差以原始报告为准。
+                        本作品核心数据来自国家统计局官方发布（2025-2026年），其他数据来自已发布的权威研究报告，不涉及个人隐私。可视化设计遵循感知心理学原则，避免视觉误导。所有引用数据均标注来源，如有误差以原始报告为准。
                     </div>
                 </div>
             </div>
@@ -1493,7 +1864,6 @@
         let touchStartX = 0;
         let touchEndX = 0;
 
-        // Initialize page indicators
         const indicatorsContainer = document.getElementById('pageIndicators');
         for (let i = 0; i < totalPages; i++) {
             const dot = document.createElement('div');
@@ -1503,100 +1873,66 @@
         }
 
         function updateUI() {
-            // ★ 修复：使用 transform 代替 left，确保水平滚动生效
             container.style.transform = 'translateX(-' + (currentPage * 100) + 'vw)';
-
-            // Update progress bar
             document.getElementById('progress').style.width = ((currentPage + 1) / totalPages * 100) + '%';
-
-            // Update page counter
             document.getElementById('pageCounter').innerHTML = '<span class="current">' + (currentPage + 1) +
                 '</span> / ' + totalPages;
-
-            // Update indicators
             document.querySelectorAll('.page-indicator').forEach((dot, i) => {
                 dot.classList.toggle('active', i === currentPage);
             });
-
-            // Update nav arrows
             document.getElementById('prevBtn').classList.toggle('disabled', currentPage === 0);
             document.getElementById('nextBtn').classList.toggle('disabled', currentPage === totalPages - 1);
-
-            // Trigger animations for current page
             triggerPageAnimations(currentPage);
         }
 
-function goToPage(page) {
-    if (page < 0 || page >= totalPages || isAnimating) return;
-    isAnimating = true;
-    currentPage = page;
-    updateUI();
+        function goToPage(page) {
+            if (page < 0 || page >= totalPages || isAnimating) return;
+            isAnimating = true;
+            currentPage = page;
+            updateUI();
 
-    // 图表重置：切换页面时重新触发动画
-    if (page === 2) {
-        setTimeout(() => {
-            chartGlobal.clear();
-            // 确保动画开启，数值随条形图同步增长
-            chartGlobal.setOption({
-                ...globalOption,
-                animationDuration: 1500
-            });
-        }, 100);
-    }
-    if (page === 7) { // 第8页（就业断层）
-        setTimeout(() => {
-            chartUnemployment.clear();
-            chartUnemployment.setOption(unemploymentOption);
-        }, 100);
-    }
-    if (page === 9) { // 第10页（体制鸿沟）
-        setTimeout(() => {
-            chartWageGap.clear();
-            chartWageGap.setOption(wageGapOption);
-        }, 100);
-    }
+            if (page === 2) {
+                setTimeout(() => {
+                    chartGlobal.clear();
+                    chartGlobal.setOption({ ...globalOption, animationDuration: 1500 });
+                }, 100);
+            }
+            if (page === 7) {
+                setTimeout(() => {
+                    chartUnemployment.clear();
+                    chartUnemployment.setOption(unemploymentOption);
+                }, 100);
+            }
+            if (page === 9) {
+                setTimeout(() => {
+                    chartWageGap.clear();
+                    chartWageGap.setOption(wageGapOption);
+                }, 100);
+            }
 
-    setTimeout(() => {
-        isAnimating = false;
-    }, 800);
-}
+            setTimeout(() => { isAnimating = false; }, 800);
+        }
 
         function navigate(direction) {
             goToPage(currentPage + direction);
         }
 
-        // Keyboard navigation
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-                e.preventDefault();
-                navigate(1);
-            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-                e.preventDefault();
-                navigate(-1);
-            } else if (e.key === 'Home') {
-                e.preventDefault();
-                goToPage(0);
-            } else if (e.key === 'End') {
-                e.preventDefault();
-                goToPage(totalPages - 1);
-            }
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault();
+                navigate(1); } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault();
+                navigate(-1); }
         });
 
-        // Mouse wheel navigation (horizontal)
         let wheelTimeout;
         document.addEventListener('wheel', (e) => {
             e.preventDefault();
             clearTimeout(wheelTimeout);
             wheelTimeout = setTimeout(() => {
-                if (e.deltaY > 30 || e.deltaX > 30) {
-                    navigate(1);
-                } else if (e.deltaY < -30 || e.deltaX < -30) {
-                    navigate(-1);
-                }
+                if (e.deltaY > 30 || e.deltaX > 30) navigate(1);
+                else if (e.deltaY < -30 || e.deltaX < -30) navigate(-1);
             }, 50);
         }, { passive: false });
 
-        // Touch swipe navigation
         document.addEventListener('touchstart', (e) => {
             touchStartX = e.changedTouches[0].screenX;
         }, { passive: true });
@@ -1604,7 +1940,7 @@ function goToPage(page) {
         document.addEventListener('touchend', (e) => {
             touchEndX = e.changedTouches[0].screenX;
             const diff = touchStartX - touchEndX;
-            if (Math.abs(diff) > 50) {
+            if (Math.abs(diff) > 30) {
                 if (diff > 0) navigate(1);
                 else navigate(-1);
             }
@@ -1615,16 +1951,12 @@ function goToPage(page) {
             const currentPageEl = document.querySelectorAll('.page')[pageIndex];
             if (!currentPageEl) return;
 
-            // Trigger fade-up animations
             const fadeElements = currentPageEl.querySelectorAll('.fade-up');
             fadeElements.forEach((el, i) => {
                 el.classList.remove('visible');
-                setTimeout(() => {
-                    el.classList.add('visible');
-                }, 100 + i * 150);
+                setTimeout(() => { el.classList.add('visible'); }, 100 + i * 150);
             });
 
-            // Trigger count-up animations
             const counters = currentPageEl.querySelectorAll('.count-up');
             counters.forEach(counter => {
                 const target = parseFloat(counter.dataset.target);
@@ -1638,13 +1970,11 @@ function goToPage(page) {
                     const progress = Math.min(elapsed / duration, 1);
                     const ease = 1 - Math.pow(1 - progress, 3);
                     const current = target * ease;
-
                     if (isDecimal) {
                         counter.textContent = current.toFixed(target < 10 ? 1 : 0);
                     } else {
                         counter.textContent = Math.floor(current);
                     }
-
                     if (progress < 1) requestAnimationFrame(update);
                 }
                 requestAnimationFrame(update);
@@ -1657,14 +1987,7 @@ function goToPage(page) {
                 this.canvas = canvas;
                 this.ctx = canvas.getContext('2d');
                 this.particles = [];
-                this.options = {
-                    count: 100,
-                    color: '#ff1a1a',
-                    speed: 1,
-                    size: 2,
-                    type: 'rise',
-                    ...options
-                };
+                this.options = { count: 100, color: '#ff1a1a', speed: 1, size: 2, type: 'rise', ...options };
                 this.resize();
                 this.init();
                 this.animate();
@@ -1687,61 +2010,19 @@ function goToPage(page) {
             createParticle() {
                 const w = this.canvas.width;
                 const h = this.canvas.height;
-
                 switch (this.options.type) {
                     case 'rise':
-                        return {
-                            x: Math.random() * w,
-                            y: h + Math.random() * 100,
-                            vx: (Math.random() - 0.5) * 0.5,
-                            vy: -(Math.random() * 2 + 1) * this.options.speed,
-                            size: Math.random() * this.options.size + 1,
-                            alpha: Math.random() * 0.6 + 0.2,
-                            life: Math.random() * 100 + 50
-                        };
+                        return { x: Math.random() * w, y: h + Math.random() * 100, vx: (Math.random() - 0.5) * 0.5,
+                            vy: -(Math.random() * 2 + 1) * this.options.speed, size: Math.random() * this.options.size + 1,
+                            alpha: Math.random() * 0.6 + 0.2, life: Math.random() * 100 + 50 };
                     case 'flow':
-                        return {
-                            x: -Math.random() * 100,
-                            y: Math.random() * h,
-                            vx: (Math.random() * 3 + 2) * this.options.speed,
-                            vy: (Math.random() - 0.5) * 0.5,
-                            size: Math.random() * this.options.size + 1,
-                            alpha: Math.random() * 0.5 + 0.2,
-                            life: Math.random() * 200 + 100
-                        };
-                    case 'scatter':
-                        return {
-                            x: w / 2 + (Math.random() - 0.5) * 200,
-                            y: h / 2 + (Math.random() - 0.5) * 200,
-                            vx: (Math.random() - 0.5) * 4 * this.options.speed,
-                            vy: (Math.random() - 0.5) * 4 * this.options.speed,
-                            size: Math.random() * this.options.size + 1,
-                            alpha: Math.random() * 0.6 + 0.3,
-                            life: Math.random() * 150 + 50
-                        };
-                    case 'orbit':
-                        const angle = Math.random() * Math.PI * 2;
-                        const radius = Math.random() * 150 + 50;
-                        return {
-                            x: w / 2 + Math.cos(angle) * radius,
-                            y: h / 2 + Math.sin(angle) * radius,
-                            angle: angle,
-                            radius: radius,
-                            speed: (Math.random() * 0.02 + 0.01) * this.options.speed,
-                            size: Math.random() * this.options.size + 1,
-                            alpha: Math.random() * 0.5 + 0.3,
-                            life: Infinity
-                        };
+                        return { x: -Math.random() * 100, y: Math.random() * h, vx: (Math.random() * 3 + 2) * this.options
+                                .speed, vy: (Math.random() - 0.5) * 0.5, size: Math.random() * this.options.size + 1,
+                            alpha: Math.random() * 0.5 + 0.2, life: Math.random() * 200 + 100 };
                     case 'drift':
-                        return {
-                            x: Math.random() * w,
-                            y: Math.random() * h,
-                            vx: (Math.random() - 0.5) * 0.5 * this.options.speed,
-                            vy: (Math.random() - 0.5) * 0.5 * this.options.speed,
-                            size: Math.random() * this.options.size + 0.5,
-                            alpha: Math.random() * 0.4 + 0.1,
-                            life: Math.random() * 300 + 100
-                        };
+                        return { x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.5 * this.options
+                                .speed, vy: (Math.random() - 0.5) * 0.5 * this.options.speed, size: Math.random() * this
+                                .options.size + 0.5, alpha: Math.random() * 0.4 + 0.1, life: Math.random() * 300 + 100 };
                     default:
                         return {};
                 }
@@ -1750,39 +2031,19 @@ function goToPage(page) {
             update() {
                 const w = this.canvas.width;
                 const h = this.canvas.height;
-
                 this.particles.forEach((p, i) => {
                     switch (this.options.type) {
                         case 'rise':
                             p.x += p.vx;
                             p.y += p.vy;
                             p.alpha -= 0.003;
-                            if (p.y < -10 || p.alpha <= 0) {
-                                this.particles[i] = this.createParticle();
-                            }
+                            if (p.y < -10 || p.alpha <= 0) { this.particles[i] = this.createParticle(); }
                             break;
                         case 'flow':
                             p.x += p.vx;
                             p.y += p.vy;
                             p.life--;
-                            if (p.x > w + 50 || p.life <= 0) {
-                                this.particles[i] = this.createParticle();
-                            }
-                            break;
-                        case 'scatter':
-                            p.x += p.vx;
-                            p.y += p.vy;
-                            p.vx *= 0.99;
-                            p.vy *= 0.99;
-                            p.alpha -= 0.005;
-                            if (p.alpha <= 0) {
-                                this.particles[i] = this.createParticle();
-                            }
-                            break;
-                        case 'orbit':
-                            p.angle += p.speed;
-                            p.x = w / 2 + Math.cos(p.angle) * p.radius;
-                            p.y = h / 2 + Math.sin(p.angle) * p.radius;
+                            if (p.x > w + 50 || p.life <= 0) { this.particles[i] = this.createParticle(); }
                             break;
                         case 'drift':
                             p.x += p.vx;
@@ -1798,25 +2059,13 @@ function goToPage(page) {
 
             draw() {
                 this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-
                 this.particles.forEach(p => {
                     this.ctx.beginPath();
                     this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
                     this.ctx.fillStyle = this.options.color;
                     this.ctx.globalAlpha = p.alpha;
                     this.ctx.fill();
-
-                    // Glow effect
-                    this.ctx.beginPath();
-                    this.ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
-                    const gradient = this.ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 3);
-                    gradient.addColorStop(0, this.options.color);
-                    gradient.addColorStop(1, 'transparent');
-                    this.ctx.fillStyle = gradient;
-                    this.ctx.globalAlpha = p.alpha * 0.3;
-                    this.ctx.fill();
                 });
-
                 this.ctx.globalAlpha = 1;
             }
 
@@ -1829,41 +2078,20 @@ function goToPage(page) {
 
         // ==================== INITIALIZE PARTICLES ====================
         document.addEventListener('DOMContentLoaded', () => {
-            // Hero: Rising red particles (pressure building up)
             const heroCanvas = document.getElementById('heroParticles');
             if (heroCanvas) {
-                new ParticleSystem(heroCanvas, {
-                    count: 150,
-                    color: '#ff1a1a',
-                    speed: 1.5,
-                    size: 3,
-                    type: 'rise'
-                });
+                new ParticleSystem(heroCanvas, { count: 150, color: '#ff1a1a', speed: 1.5, size: 3, type: 'rise' });
             }
 
-            // Commute: Flowing gray particles (crowd movement)
             const commuteCanvas = document.getElementById('commuteParticles');
             if (commuteCanvas) {
-                new ParticleSystem(commuteCanvas, {
-                    count: 200,
-                    color: '#888888',
-                    speed: 2,
-                    size: 2,
-                    type: 'flow'
-                });
+                new ParticleSystem(commuteCanvas, { count: 200, color: '#888888', speed: 2, size: 2, type: 'flow' });
             }
 
-            // Timeline: Mixed colored particles representing time states
             const timelineCanvas = document.getElementById('timelineParticles');
             if (timelineCanvas) {
-                const timelineParticles = new ParticleSystem(timelineCanvas, {
-                    count: 80,
-                    color: '#ff4757',
-                    speed: 0.8,
-                    size: 2,
-                    type: 'drift'
-                });
-                // Add multi-colored particles manually
+                const timelineParticles = new ParticleSystem(timelineCanvas, { count: 80, color: '#ff4757', speed: 0.8,
+                    size: 2, type: 'drift' });
                 const colors = ['#ff4757', '#ff6b35', '#4a90d9', '#5cb85c'];
                 timelineParticles.draw = function() {
                     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
@@ -1879,28 +2107,18 @@ function goToPage(page) {
                 };
             }
 
-            // End: Calming white particles (hope/peace)
             const endCanvas = document.getElementById('endParticles');
             if (endCanvas) {
-                new ParticleSystem(endCanvas, {
-                    count: 100,
-                    color: '#ffffff',
-                    speed: 0.3,
-                    size: 1.5,
-                    type: 'drift'
-                });
+                new ParticleSystem(endCanvas, { count: 100, color: '#ffffff', speed: 0.3, size: 1.5, type: 'drift' });
             }
 
-            // Initialize first page animations
             triggerPageAnimations(0);
             updateUI();
         });
 
         // ==================== ECHARTS ====================
-        // Chart 1: Global Comparison
         const chartGlobal = echarts.init(document.getElementById('chart-global'));
         const globalOption = {
-            // ===== 新增动画配置 =====
             animation: true,
             animationDuration: 1500,
             animationEasing: 'cubicOut',
@@ -1969,17 +2187,13 @@ function goToPage(page) {
                 }
             }]
         };
-        // ===== 让数字随条形图同步增长 =====
         chartGlobal.on('animationUpdate', function() {
             chartGlobal.setOption({
                 series: [{
                     label: {
                         formatter: function(params) {
                             var value = params.value;
-                            if (typeof value === 'object') {
-                                value = value.value || 0;
-                            }
-                            // 显示当前值（四舍五入取整，或保留一位小数）
+                            if (typeof value === 'object') { value = value.value || 0; }
                             return Math.round(value) + 'h';
                         }
                     }
@@ -1988,7 +2202,6 @@ function goToPage(page) {
         });
         chartGlobal.setOption(globalOption);
 
-        // Chart 2: Sleep Crisis Donut
         const chartSleep = echarts.init(document.getElementById('chart-sleep'));
         const sleepOption = {
             backgroundColor: 'transparent',
@@ -2038,7 +2251,6 @@ function goToPage(page) {
         };
         chartSleep.setOption(sleepOption);
 
-        // Chart 3: Work Hours Trend (Full Page)
         const chartWorkHoursFull = echarts.init(document.getElementById('chart-workhours'));
         const workHoursFullOption = {
             backgroundColor: 'transparent',
@@ -2048,13 +2260,16 @@ function goToPage(page) {
                 borderColor: 'rgba(255,255,255,0.1)',
                 textStyle: { color: '#e8e8e8' },
                 formatter: function(params) {
-                    return params[0].name + '<br/>周工作时间: <span style="color:#ff1a1a;font-weight:700">' + params[0].value + '</span> 小时';
+                    return params[0].name + '<br/>周工作时间: <span style="color:#ff1a1a;font-weight:700">' + params[0]
+                        .value + '</span> 小时';
                 }
             },
             grid: { left: '10%', right: '8%', top: '15%', bottom: '15%' },
             xAxis: {
                 type: 'category',
-                data: ['2025.1', '2025.2', '2025.3', '2025.4', '2025.5', '2025.6', '2025.7', '2025.8', '2025.9', '2025.10', '2025.11', '2025.12', '2026.1', '2026.2', '2026.3', '2026.4', '2026.5'],
+                data: ['2025.1', '2025.2', '2025.3', '2025.4', '2025.5', '2025.6', '2025.7', '2025.8', '2025.9',
+                    '2025.10', '2025.11', '2025.12', '2026.1', '2026.2', '2026.3', '2026.4', '2026.5'
+                ],
                 axisLine: { lineStyle: { color: 'rgba(255,255,255,0.2)' } },
                 axisLabel: { color: '#888', fontSize: 11, rotate: 45 },
                 axisTick: { show: false }
@@ -2069,7 +2284,9 @@ function goToPage(page) {
             },
             series: [{
                 type: 'line',
-                data: [49.1, 47.1, 48.5, 48.3, 48.5, 48.5, 48.5, 48.5, 48.6, 48.4, 48.6, 48.6, 48.3, 48.1, 48.1, 48.0, 48.0],
+                data: [49.1, 47.1, 48.5, 48.3, 48.5, 48.5, 48.5, 48.5, 48.6, 48.4, 48.6, 48.6, 48.3, 48.1,
+                    48.1, 48.0, 48.0
+                ],
                 smooth: true,
                 symbol: 'circle',
                 symbolSize: 8,
@@ -2086,7 +2303,8 @@ function goToPage(page) {
                     silent: true,
                     lineStyle: { color: '#5cb85c', type: 'dashed', width: 2 },
                     data: [
-                        { yAxis: 40, label: { formatter: '法定40小时', color: '#5cb85c', fontSize: 12, position: 'end' } }
+                        { yAxis: 40, label: { formatter: '法定40小时', color: '#5cb85c', fontSize: 12,
+                            position: 'end' } }
                     ]
                 },
                 markPoint: {
@@ -2100,7 +2318,6 @@ function goToPage(page) {
         };
         chartWorkHoursFull.setOption(workHoursFullOption);
 
-        // Chart 4: Unemployment by Age Group
         const chartUnemployment = echarts.init(document.getElementById('unemploymentChart'));
         const unemploymentOption = {
             backgroundColor: 'transparent',
@@ -2118,91 +2335,49 @@ function goToPage(page) {
                     else if (p.name === '30-59岁') desc = '中年群体就业相对稳定';
                     else if (p.name === '全国平均') desc = '整体失业率基准';
                     return '<strong style="font-size:16px;">' + p.name + '</strong><br/>' +
-                           '失业率：<span style="color:#ff4757;font-weight:700;font-size:20px;">' + p.value + '%</span><br/>' +
-                           '<span style="color:#888;font-size:13px;">' + desc + '</span>';
+                        '失业率：<span style="color:#ff4757;font-weight:700;font-size:20px;">' + p.value +
+                        '%</span><br/>' +
+                        '<span style="color:#888;font-size:13px;">' + desc + '</span>';
                 }
             },
-            grid: {
-                left: '12%',
-                right: '10%',
-                top: '10%',
-                bottom: '18%'
-            },
+            grid: { left: '12%', right: '10%', top: '10%', bottom: '18%' },
             xAxis: {
                 type: 'category',
                 data: ['16-24岁', '25-29岁', '30-59岁', '全国平均'],
                 axisLine: { lineStyle: { color: 'rgba(255,255,255,0.2)' } },
-                axisLabel: {
-                    color: '#e8e8e8',
-                    fontSize: 12,
-                    fontWeight: 600
-                },
+                axisLabel: { color: '#e8e8e8', fontSize: 12, fontWeight: 600 },
                 axisTick: { show: false }
             },
             yAxis: {
                 type: 'value',
                 max: 20,
                 axisLine: { show: false },
-                axisLabel: {
-                    color: '#666',
-                    fontSize: 11,
-                    formatter: '{value}%'
-                },
-                splitLine: {
-                    lineStyle: { color: 'rgba(255,255,255,0.06)', type: 'dashed' }
-                }
+                axisLabel: { color: '#666', fontSize: 11, formatter: '{value}%' },
+                splitLine: { lineStyle: { color: 'rgba(255,255,255,0.06)', type: 'dashed' } }
             },
             series: [{
                 type: 'bar',
                 data: [
-                    {
-                        value: 16.3,
-                        itemStyle: {
-                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                    { value: 16.3, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                 { offset: 0, color: '#ff4757' },
                                 { offset: 1, color: '#ff6b35' }
-                            ]),
-                            borderRadius: [6, 6, 0, 0],
-                            shadowBlur: 20,
-                            shadowColor: 'rgba(255,71,87,0.3)'
-                        }
-                    },
-                    {
-                        value: 7.4,
-                        itemStyle: {
-                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            ]), borderRadius: [6, 6, 0, 0], shadowBlur: 20,
+                            shadowColor: 'rgba(255,71,87,0.3)' } },
+                    { value: 7.4, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                 { offset: 0, color: '#ff6b35' },
                                 { offset: 1, color: '#ffa502' }
-                            ]),
-                            borderRadius: [6, 6, 0, 0],
-                            shadowBlur: 15,
-                            shadowColor: 'rgba(255,107,53,0.2)'
-                        }
-                    },
-                    {
-                        value: 4.2,
-                        itemStyle: {
-                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            ]), borderRadius: [6, 6, 0, 0], shadowBlur: 15,
+                            shadowColor: 'rgba(255,107,53,0.2)' } },
+                    { value: 4.2, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                 { offset: 0, color: '#4a90d9' },
                                 { offset: 1, color: '#5cb8d9' }
-                            ]),
-                            borderRadius: [6, 6, 0, 0],
-                            shadowBlur: 10,
-                            shadowColor: 'rgba(74,144,217,0.2)'
-                        }
-                    },
-                    {
-                        value: 5.2,
-                        itemStyle: {
-                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                            ]), borderRadius: [6, 6, 0, 0], shadowBlur: 10,
+                            shadowColor: 'rgba(74,144,217,0.2)' } },
+                    { value: 5.2, itemStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                                 { offset: 0, color: '#5cb85c' },
                                 { offset: 1, color: '#8bc34a' }
-                            ]),
-                            borderRadius: [6, 6, 0, 0],
-                            shadowBlur: 10,
-                            shadowColor: 'rgba(92,184,92,0.2)'
-                        }
-                    }
+                            ]), borderRadius: [6, 6, 0, 0], shadowBlur: 10,
+                            shadowColor: 'rgba(92,184,92,0.2)' } }
                 ],
                 barWidth: '55%',
                 label: {
@@ -2211,33 +2386,19 @@ function goToPage(page) {
                     color: '#e8e8e8',
                     fontWeight: 700,
                     fontSize: 14,
-                    formatter: function(params) {
-                        return params.value + '%';
-                    }
+                    formatter: function(params) { return params.value + '%'; }
                 },
                 markLine: {
                     silent: true,
                     symbol: 'none',
-                    lineStyle: {
-                        color: 'rgba(255,255,255,0.25)',
-                        type: 'dashed',
-                        width: 1
-                    },
-                    label: {
-                        color: '#888',
-                        fontSize: 10,
-                        formatter: '平均 5.2%',
-                        position: 'end'
-                    },
-                    data: [
-                        { yAxis: 5.2 }
-                    ]
+                    lineStyle: { color: 'rgba(255,255,255,0.25)', type: 'dashed', width: 1 },
+                    label: { color: '#888', fontSize: 10, formatter: '平均 5.2%', position: 'end' },
+                    data: [{ yAxis: 5.2 }]
                 }
             }]
         };
         chartUnemployment.setOption(unemploymentOption);
 
-        // Chart 5: Wage Gap - Industry Comparison
         const chartWageGap = echarts.init(document.getElementById('wageGapChart'));
         const wageGapOption = {
             backgroundColor: 'transparent',
@@ -2249,16 +2410,11 @@ function goToPage(page) {
                 textStyle: { color: '#e8e8e8' },
                 formatter: function(params) {
                     const data = params[0];
-                    return data.name + '<br/>年收入：<span style="color:#ff6b35;font-weight:700;font-size:16px;">' + 
-                           data.value.toLocaleString() + '</span> 元';
+                    return data.name + '<br/>年收入：<span style="color:#ff6b35;font-weight:700;font-size:16px;">' +
+                        data.value.toLocaleString() + '</span> 元';
                 }
             },
-            grid: {
-                left: '22%',
-                right: '12%',
-                top: '5%',
-                bottom: '5%'
-            },
+            grid: { left: '22%', right: '12%', top: '5%', bottom: '5%' },
             xAxis: {
                 type: 'value',
                 axisLine: { lineStyle: { color: 'rgba(255,255,255,0.1)' } },
@@ -2277,10 +2433,7 @@ function goToPage(page) {
                 data: ['住宿餐饮', '农林牧渔', '建筑业', '制造业', '教育', '金融', 'IT/软件', '非私营', '私营'],
                 axisLine: { show: false },
                 axisTick: { show: false },
-                axisLabel: {
-                    color: '#e8e8e8',
-                    fontSize: 10
-                }
+                axisLabel: { color: '#e8e8e8', fontSize: 10 }
             },
             series: [{
                 type: 'bar',
@@ -2338,7 +2491,6 @@ function goToPage(page) {
         };
         chartWageGap.setOption(wageGapOption);
 
-        // Resize
         window.addEventListener('resize', () => {
             chartGlobal.resize();
             chartSleep.resize();
